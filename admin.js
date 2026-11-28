@@ -5,17 +5,36 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var main = $('#main'), SKEY = 'arrahmah_admin_session';
 
+  var ICONS = {
+    dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>',
+    news: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h5M7 12h10M7 16h7"/></svg>',
+    page: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>',
+    stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V8M16 20v-9M22 20V4"/></svg>',
+    centres: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20v-8l6-5 6 5v8"/><path d="M10 20v-5h4v5"/></svg>',
+    reports: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+    tiers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg>',
+    leads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.6 1.2c0 1.8-2.1 2.1-2.1 3.5"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>',
+    admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a4.5 4.5 0 0 1 5 4.5"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>',
+    addNews: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M8 11h5M8 15h8M18 3v6M15 6h6"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>'
+  };
+
   var MENU = [
-    { k: 'dash', t: 'Papan pemuka', r: 'SEP' },
-    { k: 'news', t: 'Berita & aktiviti', r: 'SEP' },
-    { k: 'page', t: 'Halaman utama', r: 'SE' },
-    { k: 'stats', t: 'Statistik & kewangan', r: 'SE' },
+    { k: 'dash', t: 'Papan Pemuka', r: 'SEP' },
+    { k: 'news', t: 'Berita & Aktiviti', r: 'SEP' },
+    { k: 'page', t: 'Halaman Utama', r: 'SE' },
+    { k: 'stats', t: 'Statistik & Kewangan', r: 'SE' },
     { k: 'centres', t: 'Islamic Centre', r: 'SE' },
     { k: 'reports', t: 'Laporan', r: 'SE' },
-    { k: 'tiers', t: 'Kategori penaung', r: 'SE' },
-    { k: 'leads', t: 'Pertanyaan penaung', r: 'SE' },
-    { k: 'settings', t: 'Tetapan & data', r: 'S' },
-    { k: 'admins', t: 'Admin & peranan', r: 'S' }
+    { k: 'tiers', t: 'Kategori Penaung', r: 'SE' },
+    { k: 'leads', t: 'Pertanyaan Penaung', r: 'SE' },
+    { k: 'settings', t: 'Tetapan & Data', r: 'S' },
+    { k: 'admins', t: 'Admin & Peranan', r: 'S' }
   ];
   var ROLES = ['Super Admin', 'Editor', 'Penulis'];
   function rc() { return me.role === 'Super Admin' ? 'S' : me.role === 'Editor' ? 'E' : 'P'; }
@@ -128,24 +147,87 @@
   /* ---------- views ---------- */
   var V = {};
 
+  function fmtLogDate(iso) {
+    var dt = new Date(iso);
+    if (isNaN(dt)) return ago(iso);
+    var months = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+    var h = dt.getHours(), m = String(dt.getMinutes()).padStart(2, '0');
+    var period = h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam';
+    var h12 = h % 12 || 12;
+    return dt.getDate() + ' ' + months[dt.getMonth()] + ' ' + dt.getFullYear() + ', ' + h12 + ':' + m + ' ' + period;
+  }
+
+  var logExpanded = false;
   V.dash = function () {
     var pub = d.news.filter(function (n) { return n.status === 'published'; }).length;
     var drafts = d.news.filter(function (n) { return n.status === 'draft'; }).length;
     var newLeads = d.leads.filter(function (l) { return l.status === 'Baharu'; }).length;
+
     var todo = [];
-    if (drafts && rc() !== 'P') todo.push([drafts + ' berita dalam draf menunggu semakan', '#news']);
-    if (newLeads && can('leads')) todo.push([newLeads + ' pertanyaan Penaung Dakwah belum dihubungi', '#leads']);
-    if (can('reports')) todo.push(['Laporan suku tahun: pastikan laporan terkini dimuat naik', '#reports']);
-    if (rc() === 'P') todo.push(['Tulis berita baharu dan hantar untuk semakan', '#news/new']);
-    return '<h1>Assalamualaikum, ' + esc(me.name.split(' ')[0] + ' ' + (me.name.split(' ')[1] || '')) + '</h1><p class="sub">Anda log masuk sebagai <b>' + esc(me.role) + '</b>.</p>' +
-      '<div class="kpis"><a href="#news"><b>' + pub + '</b><span>berita diterbit</span></a><a href="#news"><b>' + drafts + '</b><span>draf</span></a>' +
-      '<a href="' + (can('leads') ? '#leads' : '#dash') + '"><b>' + newLeads + '</b><span>pertanyaan baharu</span></a><a href="' + (can('admins') ? '#admins' : '#dash') + '"><b>' + d.admins.length + '</b><span>admin</span></a></div>' +
-      '<div class="panel"><div class="panel-h"><h2>Perlu tindakan</h2></div><table class="tbl"><tbody>' +
-      todo.map(function (t) { return '<tr><td>' + esc(t[0]) + '</td><td style="text-align:right"><a href="' + t[1] + '">Buka</a></td></tr>'; }).join('') +
-      '</tbody></table></div>' +
-      '<div class="panel"><div class="panel-h"><h2>Aktiviti terkini</h2></div><ul class="log">' +
-      (d.log.slice(0, 10).map(function (l) { return '<li><span><b>' + esc(l.who) + '</b> ' + esc(l.what) + '</span><time>' + ago(l.when) + '</time></li>'; }).join('') || '<li><span class="fine">Belum ada aktiviti. Setiap perubahan admin akan direkod di sini.</span></li>') +
-      '</ul></div>';
+    if (drafts && rc() !== 'P') todo.push([drafts + ' berita dalam draf menunggu semakan', '#news', 'reports']);
+    if (newLeads && can('leads')) todo.push([newLeads + ' pertanyaan Penaung Dakwah belum dihubungi', '#leads', 'leads']);
+    if (can('reports')) todo.push(['Laporan suku tahun: pastikan laporan terkini dimuat naik', '#reports', 'stats']);
+    if (rc() === 'P') todo.push(['Tulis berita baharu dan hantar untuk semakan', '#news/new', 'addNews']);
+
+    var quick = [
+      { t: 'Tambah Berita', h: '#news/new', i: 'addNews', primary: true }
+    ];
+    if (can('reports')) quick.push({ t: 'Muat Naik Laporan', h: '#reports', i: 'upload' });
+    if (can('admins')) quick.push({ t: 'Urus Admin', h: '#admins', i: 'admins' });
+    else if (can('leads')) quick.push({ t: 'Pertanyaan Penaung', h: '#leads', i: 'leads' });
+    if (can('settings')) quick.push({ t: 'Tetapan Sistem', h: '#settings', i: 'settings' });
+    else if (can('page')) quick.push({ t: 'Halaman Utama', h: '#page', i: 'page' });
+
+    var logs = d.log.slice(0, logExpanded ? 25 : 5);
+    var firstTwo = me.name.split(' ').slice(0, 2).join(' ');
+
+    return '<div class="dash-greet">' +
+        '<h1>Assalamualaikum, ' + esc(firstTwo) + '</h1>' +
+        '<p class="sub">Selamat datang ke Ar Rahmah CMS.<br>Anda log masuk sebagai <b>' + esc(me.role) + '</b>.</p>' +
+      '</div>' +
+
+      '<div class="kpis">' +
+        '<a class="kpi kpi-primary" href="#news"><span class="kpi-ico">' + ICONS.news + '</span><div><b>' + pub + '</b><span>Berita diterbit</span><i></i></div></a>' +
+        '<a class="kpi" href="#news"><span class="kpi-ico">' + ICONS.reports + '</span><div><b>' + drafts + '</b><span>Draf</span><i></i></div></a>' +
+        '<a class="kpi" href="' + (can('leads') ? '#leads' : '#dash') + '"><span class="kpi-ico">' + ICONS.leads + '</span><div><b>' + newLeads + '</b><span>Pertanyaan baharu</span><i></i></div></a>' +
+        '<a class="kpi" href="' + (can('admins') ? '#admins' : '#dash') + '"><span class="kpi-ico">' + ICONS.admins + '</span><div><b>' + d.admins.length + '</b><span>Admin</span><i></i></div></a>' +
+      '</div>' +
+
+      '<div class="dash-grid">' +
+        '<div class="dash-col">' +
+          '<div class="panel">' +
+            '<div class="panel-h"><h2 class="h-ico">' + ICONS.news + '<span>Perlu Tindakan</span></h2><a class="h-link" href="#news">Lihat semua →</a></div>' +
+            '<div class="todo-list">' +
+              (todo.map(function (t) {
+                return '<div class="todo-row"><span class="row-ico">' + ICONS[t[2]] + '</span><span class="todo-txt">' + esc(t[0]) + '</span><a class="btn-buka" href="' + t[1] + '">Buka</a></div>';
+              }).join('') || '<div class="todo-row"><span class="fine">Tiada tindakan tertunggak buat masa ini.</span></div>') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="panel">' +
+            '<div class="panel-h"><h2 class="h-ico">' + ICONS.clock + '<span>Aktiviti Terkini</span></h2>' +
+              (d.log.length > 5 ? '<button type="button" class="h-link link" id="toggleLog">' + (logExpanded ? 'Ringkaskan' : 'Lihat log aktiviti →') + '</button>' : '') +
+            '</div>' +
+            '<ul class="log">' +
+              (logs.map(function (l) {
+                return '<li><span class="log-who"><span class="row-ico">' + ICONS.user + '</span><span><b>' + esc(l.who) + '</b> ' + esc(l.what) + '</span></span>' +
+                  '<time class="log-time">' + ICONS.cal + '<span>' + esc(fmtLogDate(l.when)) + '</span></time></li>';
+              }).join('') || '<li><span class="fine">Belum ada aktiviti. Setiap perubahan admin akan direkod di sini.</span></li>') +
+            '</ul>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="dash-col">' +
+          '<div class="panel">' +
+            '<div class="panel-h"><h2 class="h-ico gold-ico">' + ICONS.bolt + '<span>Tindakan Pantas</span></h2></div>' +
+            '<div class="quick-grid">' +
+              quick.map(function (q) {
+                return '<a class="q-tile' + (q.primary ? ' primary' : '') + '" href="' + q.h + '">' + ICONS[q.i] + '<span>' + q.t + '</span></a>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
   };
 
   var newsFilter = 'all';
@@ -294,6 +376,10 @@
 
   /* ---------- after-render wiring ---------- */
   var WIRE = {};
+  WIRE.dash = function () {
+    var t = $('#toggleLog');
+    if (t) t.onclick = function () { logExpanded = !logExpanded; render(); };
+  };
   WIRE.news = function (arg) {
     $$('[data-filter]').forEach(function (b) { b.onclick = function () { newsFilter = b.dataset.filter; render(); }; });
     $$('[data-del-news]').forEach(function (b) {
@@ -436,11 +522,23 @@
     var cur = (location.hash.slice(1) || 'dash').split('/')[0];
     var nl = d.leads.filter(function (l) { return l.status === 'Baharu'; }).length;
     var nd = d.news.filter(function (n) { return n.status === 'draft'; }).length;
-    $('#side').innerHTML = '<a class="logo" href="#dash"><img src="assets/logo-gold.png" alt="">Ar Rahmah CMS</a>' +
+    $('#side').innerHTML =
+      '<a class="logo" href="#dash">' +
+        '<img src="assets/logo-gold.png" alt="">' +
+        '<span><b>Ar Rahmah CMS</b><small>Sistem Pengurusan Dakwah</small></span>' +
+      '</a>' +
+      '<nav class="side-nav">' +
       MENU.filter(function (m) { return can(m.k); }).map(function (m) {
         var b = m.k === 'leads' && nl ? nl : m.k === 'news' && nd && rc() !== 'P' ? nd : 0;
-        return '<a class="m" href="#' + m.k + '"' + (m.k === cur ? ' aria-current="page"' : '') + '>' + m.t + (b ? ' <span class="badge">' + b + '</span>' : '') + '</a>';
-      }).join('');
+        return '<a class="m" href="#' + m.k + '"' + (m.k === cur ? ' aria-current="page"' : '') + '>' +
+          '<span class="m-ico">' + (ICONS[m.k] || '') + '</span>' +
+          '<span class="m-txt">' + m.t + '</span>' +
+          (b ? '<span class="badge">' + b + '</span>' : '') +
+        '</a>';
+      }).join('') +
+      '</nav>';
+    var dot = $('#notifDot');
+    if (dot) dot.hidden = !(nl + (rc() !== 'P' ? nd : 0));
     var c = $('#side [aria-current]'); if (c && window.innerWidth < 860) c.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
   function render() {
