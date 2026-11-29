@@ -187,8 +187,7 @@
       '</div>' +
 
       '<div class="kpis">' +
-        '<a class="kpi kpi-primary" href="#news"><span class="kpi-ico">' + ICONS.news + '</span><div><b>' + pub + '</b><span>Berita diterbit</span><i></i></div></a>' +
-        '<a class="kpi" href="#news"><span class="kpi-ico">' + ICONS.reports + '</span><div><b>' + drafts + '</b><span>Draf</span><i></i></div></a>' +
+        '<a class="kpi" href="#news"><span class="kpi-ico">' + ICONS.news + '</span><div><b>' + pub + '</b><span>Berita diterbit</span><i></i></div></a>' +        '<a class="kpi" href="#news"><span class="kpi-ico">' + ICONS.reports + '</span><div><b>' + drafts + '</b><span>Draf</span><i></i></div></a>' +
         '<a class="kpi" href="' + (can('leads') ? '#leads' : '#dash') + '"><span class="kpi-ico">' + ICONS.leads + '</span><div><b>' + newLeads + '</b><span>Pertanyaan baharu</span><i></i></div></a>' +
         '<a class="kpi" href="' + (can('admins') ? '#admins' : '#dash') + '"><span class="kpi-ico">' + ICONS.admins + '</span><div><b>' + d.admins.length + '</b><span>Admin</span><i></i></div></a>' +
       '</div>' +
