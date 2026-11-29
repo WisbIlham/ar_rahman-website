@@ -170,7 +170,7 @@
     if (rc() === 'P') todo.push(['Tulis berita baharu dan hantar untuk semakan', '#news/new', 'addNews']);
 
     var quick = [
-      { t: 'Tambah Berita', h: '#news/new', i: 'addNews', primary: true }
+      { t: 'Tambah Berita', h: '#news/new', i: 'addNews'}
     ];
     if (can('reports')) quick.push({ t: 'Muat Naik Laporan', h: '#reports', i: 'upload' });
     if (can('admins')) quick.push({ t: 'Urus Admin', h: '#admins', i: 'admins' });
@@ -221,7 +221,7 @@
             '<div class="panel-h"><h2 class="h-ico gold-ico">' + ICONS.bolt + '<span>Tindakan Pantas</span></h2></div>' +
             '<div class="quick-grid">' +
               quick.map(function (q) {
-                return '<a class="q-tile' + (q.primary ? ' primary' : '') + '" href="' + q.h + '">' + ICONS[q.i] + '<span>' + q.t + '</span></a>';
+                return '<a class="q-tile" href="' + q.h + '">' + ICONS[q.i] + '<span>' + q.t + '</span></a>';
               }).join('') +
             '</div>' +
           '</div>' +

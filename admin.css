@@ -261,10 +261,10 @@ body[data-admin] .login-err.show{display:block}
 .log-time{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:#475569;font-weight:500}
 .log-time svg{display:block;width:15px;height:15px;color:#64748B}
 
-/* Tindakan Pantas tiles (auto-fit for 1 to 4 tiles) */
+/* Tindakan Pantas tiles — balanced 2x2 grid + navy blue on hover */
 .quick-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;padding:18px 20px 20px;
 }
 .q-tile{
@@ -272,12 +272,18 @@ body[data-admin] .login-err.show{display:block}
   padding:20px 12px;border-radius:12px;text-align:center;
   background:#F6F4EF;border:1px solid #E8E3D8;
   color:#0B1F3A;text-decoration:none;font:600 .85rem/1.25 var(--sans);
-  transition:transform .15s,background .15s,border-color .15s,color .15s;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .18s ease,box-shadow .2s ease;
 }
-.q-tile svg{display:block;width:22px;height:22px}
-.q-tile:hover{background:#0D2247;border-color:#0D2247;color:#fff;transform:translateY(-1px)}
-.q-tile.primary{background:#0D2247;border-color:#0D2247;color:#fff}
-.q-tile.primary:hover{background:#143366}
+.q-tile:only-child{grid-column:1 / -1}
+.q-tile svg{display:block;width:22px;height:22px;transition:color .2s ease}
+.q-tile:hover,
+.q-tile:focus-visible{
+  background:linear-gradient(135deg,#0D2247 0%,#143366 100%);
+  border-color:#0D2247;
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(11,31,58,.18);
+}
 
 /* ---------- Standardized Tables, Forms, Filters & Pills (ALL views) ---------- */
 body[data-admin] .tbl-wrap{overflow-x:auto;max-width:100%}
