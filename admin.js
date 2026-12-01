@@ -287,7 +287,7 @@
     return '<h1>Statistik & kewangan</h1><p class="sub">Angka di bahagian atas laman utama dan carta perbelanjaan.</p><form id="statsForm" novalidate>' +
       '<div class="panel"><div class="panel-h"><h2>Statistik semasa</h2></div><div class="panel-b form"><div class="grid2">' +
       field('Pelajar aktif', 'students', st.students) + field('Bilangan Islamic Centre', 'centres', st.centres) +
-      field('Pelajar menengah & universiti', 'uni', st.uni) + field('Tahun usaha dakwah', 'years', st.years) +
+      field('Pelajar menengah & universiti bawah jagaan Ar Rahmah (di Selatan)', 'uni', st.uni) + field('Tahun usaha dakwah', 'years', st.years) +
       field('Sehingga (bulan, tahun)', 'asof', st.asof) + '</div></div></div>' +
       '<div class="panel"><div class="panel-h"><h2>Perbelanjaan tahunan</h2><span class="fine">Unjuran dipapar sebagai bar bergaris putus.</span></div>' +
       rowsEditor('spendRows', [{ k: 'year', label: 'Tahun', type: 'number' }, { k: 'amount', label: 'Jumlah (RM)', type: 'number' }, { k: 'type', label: 'Jenis', opts: [['actual', 'Sebenar'], ['projection', 'Unjuran']] }],
