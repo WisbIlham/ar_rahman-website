@@ -1,7 +1,7 @@
 // Default content. The CMS saves edits in the browser (localStorage) on top of this.
 // In the real build this comes from the database.
 window.DEFAULT_CONTENT = {
-  v: 1,
+  v: 2,
   site: {
     hero_title: 'Bersama Membina Generasi Muslim Masa Hadapan',
     tagline_en: 'Building future Muslim generations in Northern Thailand',
@@ -23,12 +23,12 @@ window.DEFAULT_CONTENT = {
     bank_name: 'Maybank', bank_holder: 'Pertubuhan Ar Rahmah Malaysia', bank_acc: '5520 3110 4857',
     facebook: 'https://www.facebook.com/', tiktok: 'https://www.tiktok.com/'
   },
-  stats: { students: '150', centres: '4', uni: '40', years: '30+', asof: 'Mei 2026' },
+  stats: { students: '160', centres: '4', uni: '75', years: '30+', asof: 'Mei 2026' },
   centres: [
-    { id: 'c1', name: 'Phayao Islamic Centre', region: 'Phayao, Utara Thailand', students: 60, note: 'Sekolah rendah & asrama' },
-    { id: 'c2', name: 'Pangsa Islamic Centre', region: 'Chiang Rai, Utara Thailand', students: 60, note: 'Sekolah rendah & bimbingan' },
-    { id: 'c3', name: 'Wiang Mok Islamic Centre', region: 'Chiang Rai, Utara Thailand', students: 30, note: 'Sekolah rendah & asrama' },
-    { id: 'c4', name: 'Saiburi Islamic Centre', region: 'Pattani, Selatan Thailand', students: 40, note: 'Peringkat menengah & universiti' }
+    { id: 'c1', name: 'Phayao Islamic Centre', region: 'Phayao, Utara Thailand', students: 58, note: 'Sekolah rendah & asrama' },
+    { id: 'c2', name: 'Pangsa Islamic Centre', region: 'Chiang Rai, Utara Thailand', students: 71, note: 'Sekolah rendah & bimbingan' },
+    { id: 'c3', name: 'Wiang Mok Islamic Centre', region: 'Chiang Rai, Utara Thailand', students: 21, note: 'Sekolah rendah & asrama' },
+    { id: 'c4', name: 'Saiburi Islamic Centre', region: 'Pattani, Selatan Thailand', students: 10, note: 'Peringkat menengah & universiti' }
   ],
   spending: [
     { year: 2021, amount: 601748.50, type: 'actual' },

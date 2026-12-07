@@ -29,6 +29,13 @@
     if (navigator.clipboard) navigator.clipboard.writeText(v).then(ok, ok); else ok();
   });
 
+  // Phone give bar: stay out of the way while the hero's own actions are on screen
+  var bar = document.querySelector('.give-bar');
+  var heroActs = document.querySelector('.hero .actions, .poster .actions');
+  if (bar && heroActs && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { bar.classList.toggle('is-hidden', es[0].isIntersecting); }).observe(heroActs);
+  }
+
   /* ---------- render public pages from CMS content ---------- */
   if (!window.CMS || document.body.hasAttribute('data-admin')) return;
   var C = window.CMS, d = C.load(), s = d.site, esc = C.esc;
@@ -49,10 +56,9 @@
 
   if ($('centres-body')) {
     $('centres-body').innerHTML = d.centres.map(function (c) {
-      var isSouth = /pattani|selatan/i.test(c.region || '');
       return '<tr>' +
         '<td><b>' + esc(c.name) + '</b>' + (c.note ? '<span class="sub">' + esc(c.note) + '</span>' : '') + '</td>' +
-        '<td class="hide-sm"><span class="pill' + (isSouth ? ' south' : '') + '">' + esc(c.region) + '</span></td>' +
+        '<td class="hide-sm">' + esc(c.region) + '</td>' +
         '<td class="n">' + esc(c.students) + '</td>' +
       '</tr>';
     }).join('');
@@ -74,10 +80,8 @@
       var isProj = x.type === 'projection';
       var lbl = isProj ? 'Unjuran' : 'Perbelanjaan sebenar';
       var pct = Math.max(4, (x.amount / max * 92)).toFixed(1);
-      return '<div class="bar-col' + (x.year === 2025 ? ' active' : '') + '" role="listitem" tabindex="0" data-y="' + x.year + '" data-a="' + x.amount + '" data-l="' + lbl + '">' +
-        '<span class="bar-val">' + C.short(x.amount) +
-          '<span class="bar-tip"><b>' + fmtRM(x.amount) + '</b><small>' + x.year + ' · ' + lbl + '</small></span>' +
-        '</span>' +
+      return '<div class="bar-col' + (x.year === 2025 ? ' active' : '') + '" role="listitem" tabindex="0" aria-label="' + x.year + ': ' + fmtRM(x.amount) + ', ' + lbl.toLowerCase() + '" data-y="' + x.year + '" data-a="' + x.amount + '" data-l="' + lbl + '">' +
+        '<span class="bar-val" aria-hidden="true">' + C.short(x.amount) + '</span>' +
         '<div class="bar-rect' + (isProj ? ' proj' : '') + '" style="height:' + pct + '%"></div>' +
       '</div>';
     }).join('');
@@ -97,7 +101,7 @@
       col.classList.add('active');
       if (roYear) roYear.textContent = col.dataset.y;
       if (roAmt) roAmt.textContent = fmtRM(col.dataset.a);
-      if (roType) roType.textContent = '· ' + col.dataset.l;
+      if (roType) roType.textContent = '(' + col.dataset.l.toLowerCase() + ')';
       if (prevBtn) prevBtn.disabled = activeIdx <= 0;
       if (nextBtn) nextBtn.disabled = activeIdx >= barCols.length - 1;
       if (shouldScroll && scroller && scroller.scrollWidth > scroller.clientWidth) {
@@ -130,13 +134,14 @@
   if ($('reports')) {
     var reps = d.reports.filter(function (r) { return r.public; });
     $('reports').innerHTML = reps.map(function (r) {
-      return '<li><span>' + esc(r.title) + '</span><span><a href="' + esc(r.url || '#') + '"' + (r.url && r.url !== '#' ? ' download="' + esc(r.file) + '"' : '') + '>PDF</a></span></li>';
+      var parts = String(r.title || '').split(/\s+·\s+/);
+      return '<li><span>' + esc(parts[0]) + (parts[1] ? '<small>' + esc(parts.slice(1).join(', ')) + '</small>' : '') + '</span><span><a href="' + esc(r.url || '#') + '"' + (r.url && r.url !== '#' ? ' download="' + esc(r.file) + '"' : '') + '>PDF</a></span></li>';
     }).join('') || '<li><span>Tiada laporan lagi.</span><span></span></li>';
   }
 
   function card(n) {
     return '<article><a href="berita.html?id=' + encodeURIComponent(n.id) + '"><img src="' + esc(n.image || 'assets/pelajar.jpg') + '" alt="" loading="lazy"></a>' +
-      '<time>' + esc(C.date(n.date)) + ' · ' + esc(n.category) + '</time>' +
+      '<p class="meta"><time datetime="' + esc(n.date) + '">' + esc(C.date(n.date)) + '</time><span>' + esc(n.category) + '</span></p>' +
       '<h3><a href="berita.html?id=' + encodeURIComponent(n.id) + '">' + esc(n.title) + '</a></h3><p>' + esc(n.summary) + '</p></article>';
   }
   if ($('news')) {
@@ -149,8 +154,8 @@
     var n = id && d.news.filter(function (x) { return x.id === id && x.status === 'published'; })[0];
     if (n) {
       document.title = n.title + ' · Ar Rahmah Malaysia';
-      $('article').innerHTML = '<p class="eyebrow">' + esc(n.category) + '</p><h1>' + esc(n.title) + '</h1>' +
-        '<p class="fine">' + esc(C.date(n.date)) + ' · ' + esc(n.author || '') + '</p>' +
+      $('article').innerHTML = '<h1>' + esc(n.title) + '</h1>' +
+        '<p class="art-meta"><time datetime="' + esc(n.date) + '">' + esc(C.date(n.date)) + '</time><span>' + esc(n.category) + '</span>' + (n.author ? '<span>' + esc(n.author) + '</span>' : '') + '</p>' +
         (n.image ? '<img class="art-img" src="' + esc(n.image) + '" alt="">' : '') +
         '<div class="art-body">' + C.paras(n.body) + '</div>' +
         '<p><a class="btn btn-line" href="berita.html">Semua berita</a></p>';
@@ -163,7 +168,7 @@
   if ($('tiers')) {
     $('tiers').innerHTML = d.tiers.map(function (t, i) {
       return '<div class="tier' + (i === 0 ? ' top' : '') + '"><h3>' + esc(t.name) + '</h3><div class="amt">RM' + Number(t.amount).toLocaleString('en-MY') + '</div>' +
-        '<p class="per">' + esc(t.note) + '</p><a class="btn ' + (i === 0 ? 'btn-gold' : 'btn-navy') + '" href="#daftar" data-tier="' + esc(t.name) + '">Pilih kategori ini</a></div>';
+        '<p class="per">' + esc(t.note) + '</p><a class="btn ' + (i === 0 ? 'btn-gold' : 'btn-line') + '" href="#daftar" data-tier="' + esc(t.name) + '">Pilih kategori ini</a></div>';
     }).join('');
   }
   var kat = $('kat');

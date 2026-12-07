@@ -3,80 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berita · Ar Rahmah Malaysia</title>
-<meta name="description" content="Berita dan aktiviti Pertubuhan Ar Rahmah Malaysia.">
+<title>Berita, Ar Rahmah Malaysia</title>
+<meta name="description" content="Berita dan aktiviti terkini Pertubuhan Ar Rahmah Malaysia di Utara Thailand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png">
+<script>(function(d){d.classList.add('js');setTimeout(function(){if(!window.__motion)d.classList.remove('js')},3000)})(document.documentElement)</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="mock-bar"><b>DRAF MOCKUP</b> · Kandungan diurus dari <a href="admin.html" style="color:#fff">CMS admin</a></div>
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<p class="mock-bar"><b>Draf mockup.</b> Kandungan diurus dari <a href="admin.html">CMS admin</a>.</p>
 
 <header class="site-head">
-  <div class="wrap">
+  <div class="container">
     <a class="brand" href="index.html">
-      <img src="assets/logo.png" alt="Logo Ar Rahmah Malaysia">
-      <span>Ar Rahmah Malaysia<small>Pertubuhan · Sejak 2013</small></span>
+      <img src="assets/logo.png" alt="Logo Ar Rahmah Malaysia" width="31" height="44">
+      <span>Ar Rahmah Malaysia<small>Pertubuhan sejak 2013</small></span>
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <nav class="nav" id="nav">
-      <a href="index.html#tentang">Tentang</a>
+    <nav class="nav" id="nav" aria-label="Utama">
+      <div class="nav-drop">
+        <a href="index.html#tentang" class="drop-trigger">Tentang
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="drop-menu">
+          <a href="index.html#tentang">Tentang kami</a>
+          <a href="ajk.html">AJK &amp; Penasihat</a>
+        </div>
+      </div>
       <a href="index.html#program">Program</a>
       <a href="index.html#centre">Islamic Centre</a>
-      <a href="index.html#ketelusan">Ketelusan</a>
+      <a href="ketelusan.html">Ketelusan</a>
       <a href="berita.html" aria-current="page">Berita</a>
       <a href="penaung.html">Penaung Dakwah</a>
-      <a class="btn btn-gold" href="index.html#sumbang">Sumbangan</a>
+      <a class="btn btn-gold" href="index.html#sumbang">Sumbang</a>
     </nav>
   </div>
 </header>
 
-<main>
-<section>
-  <div class="wrap">
-    <article class="article" id="article"></article>
-    <div id="news-list-wrap">
-      <p class="eyebrow">Berita & aktiviti</p>
-      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Dari lapangan</h1>
-      <div class="news" id="news"></div>
-    </div>
-  </div>
+<main id="main">
+<div id="news-list-wrap">
+  <section class="page-head band-ink">
+    <div class="container"><h1>Dari lapangan</h1></div>
+  </section>
+  <section class="section">
+    <div class="container"><div class="news news--home" id="news" data-stagger></div></div>
+  </section>
+</div>
+<section class="section article-wrap">
+  <div class="container"><article class="article" id="article"></article></div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <img src="assets/logo-gold.png" alt="Ar Rahmah Malaysia">
-        <p style="color:#fff;font-weight:600;margin-bottom:4px">Pertubuhan Ar Rahmah Malaysia</p>
+<footer class="foot" id="hubungi">
+  <div class="container">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="assets/logo-gold.png" alt="Ar Rahmah Malaysia" width="51" height="72">
+        <b>Pertubuhan Ar Rahmah Malaysia</b>
+        <p class="tag" lang="en" data-t="site.tagline_en">Building future Muslim generations in Northern Thailand</p>
         <p data-t="site.address">No. 7, Tingkat 2, Jalan Permatang Gedong, Taman Sejati Indah, 08000 Sungai Petani, Kedah</p>
       </div>
       <div>
-        <h4>Hubungi</h4>
-        <p><span data-t="site.phone1_name">Md Isa Daud</span><br><a data-tel="site.phone1" href="tel:+60124758876">+6012 475 8876</a></p>
-        <p><span data-t="site.phone2_name">Zakaria (Mamu Z)</span><br><a data-tel="site.phone2" href="tel:+60124101696">+6012 410 1696</a></p>
+        <h2>Hubungi</h2>
+        <p class="contact"><span data-t="site.phone1_name">Md Isa Daud</span><br><a data-tel="site.phone1" href="tel:+60124758876">+6012 475 8876</a></p>
+        <p class="contact"><span data-t="site.phone2_name">Zakaria (Mamu Z)</span><br><a data-tel="site.phone2" href="tel:+60124101696">+6012 410 1696</a></p>
+        <p class="contact"><a data-mail href="mailto:arrahmahmalaysia@gmail.com">arrahmahmalaysia@gmail.com</a></p>
       </div>
       <div>
-        <h4>Sumbangan</h4>
-        <p><span data-t="site.bank_name">Maybank</span> · <span data-t="site.bank_holder">Pertubuhan Ar Rahmah Malaysia</span><br><b style="color:#fff" data-t="site.bank_acc">5520 3110 4857</b></p>
+        <h2>Sumbangan</h2>
+        <p><span data-t="site.bank_name">Maybank</span><br><span data-t="site.bank_holder">Pertubuhan Ar Rahmah Malaysia</span></p>
+        <p class="foot-acc" data-t="site.bank_acc">5520 3110 4857</p>
+      </div>
+      <div>
+        <h2>Laman</h2>
+        <ul>
+          <li><a href="index.html#tentang">Tentang</a></li>
+          <li><a href="ajk.html">AJK &amp; Penasihat</a></li>
+          <li><a href="index.html#program">Program</a></li>
+          <li><a href="penaung.html">Penaung Dakwah</a></li>
+          <li><a href="index.html#ketelusan">Laporan</a></li>
+          <li><a data-fb href="#">Facebook</a></li>
+          <li><a data-tt href="#">TikTok</a></li>
+        </ul>
       </div>
     </div>
-    <div class="base">© 2026 Pertubuhan Ar Rahmah Malaysia · ROS <span data-t="site.ros">PMM-022-07-140322013</span> · <a href="admin.html">Log masuk admin</a></div>
+    <div class="colophon">
+      <p>© 2026 Pertubuhan Ar Rahmah Malaysia</p>
+      <p>ROS <span data-t="site.ros">PMM-022-07-140322013</span></p>
+      <p><a href="admin.html">Log masuk admin</a></p>
+    </div>
   </div>
 </footer>
 
 <div class="give-bar">
   <a class="btn btn-gold" href="index.html#sumbang">Sumbang</a>
-  <a class="btn btn-line" style="color:#fff" href="penaung.html">Penaung Dakwah</a>
+  <a class="btn btn-line" href="penaung.html">Penaung Dakwah</a>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
+
 <script src="data.js"></script>
 <script src="cms.js"></script>
 <script src="site.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

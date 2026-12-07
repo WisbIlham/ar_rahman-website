@@ -25,3 +25,11 @@ Source: their 2 decks (Booklet Profile + Kertas Cadangan Penaung Dakwah).
 - `index.html` public home (all key sections)
 - `penaung.html` Penaung Dakwah programme + interest form
 - `admin.html` custom CMS preview (news, reports, enquiries, multiple admins)
+
+## Exports
+- `tokens.css` holds every colour, font, spacing and type token (OKLCH). Change the brand here, not in `style.css`.
+- `base.css` holds the base rules (focus rings, reduced motion, container). `style.css` imports both.
+- `motion.js` (loaded after `site.js`) is the motion and interaction layer: scroll reveals, count-up figures, tabs, parallax, magnetic buttons, copy confirmation. It is driven by `data-*` hooks listed at the top of the file. Start states are in the last block of `style.css`, scoped to `html.js` and to `prefers-reduced-motion: no-preference`, so the site is complete without JS and still under reduced motion.
+- Colour balance is about 60% paper, 30% navy, 10% gold. Gold text sits only on navy; on paper use `--color-accent-text`.
+- `admin-base.css` is the frozen pre-redesign stylesheet the CMS admin still uses.
+- Redesigned with Hallmark (full, brand kept) on 2026-11-29; the stamp at the top of `style.css` lists every decision and waiver.

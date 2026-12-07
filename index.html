@@ -7,350 +7,307 @@
 <meta name="description" content="Dakwah, pendidikan dan kebajikan untuk anak-anak mualaf dan masyarakat pedalaman di Utara Thailand sejak 2013.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png">
+<script>(function(d){d.classList.add('js');setTimeout(function(){if(!window.__motion)d.classList.remove('js')},3000)})(document.documentElement)</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="mock-bar"><b>DRAF MOCKUP</b> · Kandungan diurus dari <a href="admin.html" style="color:#fff">CMS admin</a></div>
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<p class="mock-bar"><b>Draf mockup.</b> Kandungan diurus dari <a href="admin.html">CMS admin</a>.</p>
 
 <header class="site-head">
-  <div class="wrap">
+  <div class="container">
     <a class="brand" href="index.html">
-      <img src="assets/logo.png" alt="Logo Ar Rahmah Malaysia">
-      <span>Ar Rahmah Malaysia<small>Pertubuhan · Sejak 2013</small></span>
+      <img src="assets/logo.png" alt="Logo Ar Rahmah Malaysia" width="31" height="44">
+      <span>Ar Rahmah Malaysia<small>Pertubuhan sejak 2013</small></span>
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="Utama">
       <div class="nav-drop">
-  <a href="#tentang" class="drop-trigger">
-    Tentang
-    <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-  </a>
-  <div class="drop-menu">
-    <a href="#tentang">Tentang Kami</a>
-    <a href="ajk.html">AJK &amp; Penasihat</a>
-  </div>
-</div>
+        <a href="#tentang" class="drop-trigger">Tentang
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="drop-menu">
+          <a href="#tentang">Tentang kami</a>
+          <a href="ajk.html">AJK &amp; Penasihat</a>
+        </div>
+      </div>
       <a href="#program">Program</a>
       <a href="#centre">Islamic Centre</a>
       <a href="#ketelusan">Ketelusan</a>
       <a href="berita.html">Berita</a>
       <a href="penaung.html">Penaung Dakwah</a>
-      <a class="btn btn-gold" href="#sumbang">Sumbangan</a>
+      <a class="btn btn-gold" href="#sumbang">Sumbang</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
-  <figure class="hero-img" style="margin:0">
-    <img src="assets/hero.jpg" data-src="site.hero_image" alt="Pelajar dan guru di Islamic Centre Ar Rahmah, Utara Thailand">
-    <figcaption>Pelajar Islamic Centre, Utara Thailand</figcaption>
-  </figure>
-  <div class="hero-fade" aria-hidden="true"></div>
-
-  <div class="wrap hero-body">
-    <div class="hero-col">
-      <div class="hero-pill">
-        <span class="dot" aria-hidden="true"></span>
-        <span>Utara Thailand · Phayao &amp; Chiang Rai</span>
-      </div>
-
-      <h1>Bersama Membina<br><span class="hero-gold">Generasi Muslim</span> Masa Hadapan</h1>
-      <p class="tag-en" data-t="site.tagline_en">Building future Muslim generations in Northern Thailand</p>
-
-      <div class="hero-side">
-        <p data-t="site.hero_text">Kami menjaga, mendidik dan membimbing anak-anak mualaf daripada komuniti 'Orang Bukit' di Phayao dan Chiang Rai, seawal usia 7 tahun.</p>
-        <div class="actions">
-          <a class="btn btn-gold" href="#sumbang">Sumbang sekarang</a>
-          <a class="btn btn-line" href="penaung.html">Jadi Penaung Dakwah</a>
-        </div>
+  <div class="container">
+    <div class="hero-text">
+      <h1 data-t="site.hero_title">Bersama Membina Generasi Muslim Masa Hadapan</h1>
+      <p class="lead" data-t="site.hero_text">Kami menjaga, mendidik dan membimbing anak-anak mualaf daripada komuniti ‘Orang Bukit’ di Phayao dan Chiang Rai, seawal usia 7 tahun.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#sumbang">Sumbang sekarang</a>
+        <a class="btn btn-line" href="penaung.html">Jadi Penaung Dakwah</a>
       </div>
     </div>
+    <figure class="hero-photo">
+      <div class="frame" data-parallax><img src="assets/hero.jpg" data-src="site.hero_image" alt="Pelajar dan guru di Islamic Centre Ar Rahmah, Utara Thailand" width="1600" height="721" fetchpriority="high"></div>
+      <figcaption>Pelajar Islamic Centre, Utara Thailand</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="facts" aria-label="Statistik semasa">
-  <div class="wrap" style="padding:0">
-    <dl>
-      <div><dt data-t="stats.students">150</dt><dd>Pelajar aktif, terutama di Utara Thailand</dd></div>
-      <div><dt data-t="stats.centres">4</dt><dd>Islamic Centre di Utara & Selatan Thailand</dd></div>
-      <div><dt data-t="stats.uni">40</dt><dd>Pelajar peringkat menengah & universiti bawah jagaan Ar Rahmah (di Selatan)</dd></div>
-      <div><dt data-t="stats.years">30+</dt><dd>Tahun usaha dakwah di Phayao & Chiang Rai</dd></div>
+<section id="tentang" class="section">
+  <div class="container">
+    <div class="figures-wrap" aria-label="Statistik semasa">
+    <dl class="figures" data-stagger>
+      <div><dt data-t="stats.students" data-count>160</dt><dd>Pelajar aktif, terutama di Utara Thailand</dd></div>
+      <div><dt data-t="stats.centres" data-count>4</dt><dd>Islamic Centre di Utara &amp; Selatan Thailand</dd></div>
+      <div><dt data-t="stats.uni" data-count>75</dt><dd>Pelajar peringkat menengah &amp; universiti bawah jagaan Ar Rahmah (di Selatan)</dd></div>
+      <div><dt data-t="stats.years" data-count>30+</dt><dd>Tahun usaha dakwah di Phayao &amp; Chiang Rai</dd></div>
     </dl>
-    <p class="note">Sehingga <span data-t="stats.asof">Mei 2026</span>.</p>
-  </div>
-</section>
-
-<section id="tentang">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Tentang kami</p>
+    <p class="caption figures-note">Sehingga <span data-t="stats.asof">Mei 2026</span>.</p>
+    </div>
+  <div class="split">
+    <div class="about-text" data-reveal>
       <h2 data-t="site.about_title">Meneruskan amanah dakwah yang bermula lebih 30 tahun dahulu</h2>
       <p data-t="site.about_text">Usaha ini dimulakan oleh Almarhum Ustaz Abdul Wahab Ahmad bersama para pendakwah tempatan di wilayah Phayao dan Chiang Rai. Pertubuhan Ar Rahmah Malaysia ditubuhkan untuk meneruskan perjuangan itu, dengan pendidikan yang tersusun untuk anak-anak mualaf supaya saudara baharu tidak kembali mundur.</p>
-<div class="visi-box"><span class="visi-label">Visi 20 Tahun</span>
-  <p data-t="site.visi">Melahirkan generasi Muslim mualaf yang berilmu, berakhlak mulia dan mampu membina komuniti Islam yang kukuh serta berdikari dalam tempoh 20 tahun.</p>
-</div>  
-        <ul class="meta-list">
-        <li><span>Ditubuhkan</span><span data-t="site.founded">14 Mac 2013</span></li>
-        <li><span>No. Pendaftaran ROS</span><span data-t="site.ros">PMM-022-07-140322013</span></li>
-        <li><span>Status</span><span>Pertubuhan Bukan Kerajaan (NGO)</span></li>
-        <li><span>Pejabat</span><span data-t="site.office">Sungai Petani, Kedah</span></li>
-      </ul>
+      <dl class="facts">
+        <div><dt>Ditubuhkan</dt><dd data-t="site.founded">14 Mac 2013</dd></div>
+        <div><dt>No. Pendaftaran ROS</dt><dd data-t="site.ros">PMM-022-07-140322013</dd></div>
+        <div><dt>Status</dt><dd>Pertubuhan Bukan Kerajaan (NGO)</dd></div>
+        <div><dt>Pejabat</dt><dd data-t="site.office">Sungai Petani, Kedah</dd></div>
+      </dl>
     </div>
-    <div>
-      <div class="chair">
-        <img src="assets/pengerusi.jpg" alt="Amir Hamzah bin Abdul Hashim">
-        <div>
-          <blockquote>"<span data-t="site.chair_quote">Kami percaya bahawa setiap anak mualaf yang dibimbing hari ini mampu menjadi pemimpin, pendidik dan pembina ummah pada masa hadapan.</span>"</blockquote>
-          <cite><span data-t="site.chair_name">Amir Hamzah bin Abdul Hashim</span><small data-t="site.chair_role">Pengerusi</small></cite>
+    <figure class="chair" data-stagger>
+      <div class="frame" data-reveal-image><img src="assets/pengerusi.jpg" alt="Amir Hamzah bin Abdul Hashim" width="393" height="500" loading="lazy"></div>
+      <blockquote><p>“<span data-t="site.chair_quote">Kami percaya bahawa setiap anak mualaf yang dibimbing hari ini mampu menjadi pemimpin, pendidik dan pembina ummah pada masa hadapan.</span>”</p></blockquote>
+      <figcaption><b data-t="site.chair_name">Amir Hamzah bin Abdul Hashim</b><span data-t="site.chair_role">Pengerusi</span></figcaption>
+    </figure>
+  </div>
+  </div>
+</section>
+
+<section class="band-ink section" aria-labelledby="visi-cap">
+  <div class="container">
+    <figure data-reveal>
+      <p class="statement" data-t="site.visi">Melahirkan generasi Muslim mualaf yang berilmu, berakhlak mulia dan mampu membina komuniti Islam yang kukuh serta berdikari dalam tempoh 20 tahun.</p>
+      <figcaption class="statement-cap" id="visi-cap">Visi 20 tahun Ar Rahmah Malaysia</figcaption>
+    </figure>
+    <div class="model">
+      <h3>Model pembangunan</h3>
+      <p>Perjalanan seorang anak, daripada belum mengenali Islam sehinggalah menjadi pembina ummah.</p>
+      <ol data-stagger>
+        <li>Bukan Islam</li>
+        <li>Mualaf</li>
+        <li>Asrama dan penjagaan</li>
+        <li>Pendidikan Islam</li>
+        <li>Pendidikan akademik</li>
+        <li>Muslim berilmu</li>
+        <li>Pembina ummah</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="program" class="section">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Usaha yang kami lakukan setiap hari</h2>
+      <p class="lead">Tiga teras utama: pendidikan, dakwah lapangan dan kebajikan.</p>
+    </div>
+    <div class="prog" data-tabs="Tiga teras utama">
+      <article class="prog-panel" id="teras-pendidikan" data-tab-panel>
+        <div class="prog-photo"><img src="assets/pendidikan.jpg" alt="Pelajar beratur untuk makan di asrama" width="825" height="1100" loading="lazy"></div>
+        <div class="prog-text">
+          <h3 data-tab-title>Pendidikan dan penjagaan pelajar</h3>
+          <p>Menggabungkan ilmu akademik dan pendidikan Islam bermula seawal usia 7 tahun.</p>
+          <ul><li>Asrama, makanan dan keperluan asas</li><li>Pendidikan akademik dan pendidikan Islam</li><li>Sokongan ke peringkat menengah dan universiti</li></ul>
         </div>
-      </div>
-      <div class="model-card">
-  <p class="eyebrow">Model pembangunan</p>
-  <p class="model-sub">Perjalanan seorang anak, daripada belum mengenali Islam sehinggalah menjadi pembina ummah.</p>
-  <ol class="model-steps">
-    <li>Bukan Islam</li>
-    <li>Mualaf</li>
-    <li>Asrama dan penjagaan</li>
-    <li>Pendidikan Islam</li>
-    <li>Pendidikan akademik</li>
-    <li>Muslim berilmu</li>
-    <li>Pembina ummah</li>
-  </ol>
-</div>
+      </article>
+      <article class="prog-panel" id="teras-dakwah" data-tab-panel>
+        <div class="prog-photo"><img src="assets/dakwah.jpg" alt="Pendakwah menziarahi rumah penduduk kampung" width="1300" height="975" loading="lazy"></div>
+        <div class="prog-text">
+          <h3 data-tab-title>Dakwah lapangan</h3>
+          <p>Memperkenalkan Islam serta mengukuhkan kefahaman agama dalam kalangan komuniti pedalaman secara berhikmah dan penuh kasih sayang.</p>
+          <ul><li>Dakwah kepada masyarakat pedalaman</li><li>Program pengislaman</li><li>Kelas pengajian Islam dan ziarah komuniti</li></ul>
+        </div>
+      </article>
+      <article class="prog-panel" id="teras-kebajikan" data-tab-panel>
+        <div class="prog-photo"><img src="assets/kebajikan.jpg" alt="Agihan barang keperluan kepada keluarga mualaf" width="1200" height="900" loading="lazy"></div>
+        <div class="prog-text">
+          <h3 data-tab-title>Kebajikan</h3>
+          <p>Membantu memenuhi keperluan asas supaya mereka dapat memberikan tumpuan kepada pembelajaran dan ibadah.</p>
+          <ul><li>Sumbangan barang keperluan kepada orang kampung</li><li>Membantu anak yatim dan golongan mualaf yang kurang berkemampuan</li><li>Program korban tahunan sejak 2013</li></ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="program" class="pillars">
-  <div class="wrap">
-    <p class="eyebrow">Tiga teras utama</p>
-    <h2>Usaha yang kami lakukan setiap hari</h2>
-
-    <div class="pillar">
-      <div class="pillar-img"><img src="assets/pendidikan.jpg" alt="Pelajar beratur untuk makan di asrama" loading="lazy"></div>
-      <div>
-        <p class="num">01</p>
-        <h3>Pendidikan dan penjagaan pelajar</h3>
-        <p>Menggabungkan ilmu akademik dan pendidikan Islam bermula seawal usia 7 tahun.</p>
-        <ul><li>Asrama, makanan dan keperluan asas</li><li>Pendidikan akademik dan pendidikan Islam</li><li>Sokongan ke peringkat menengah dan universiti</li></ul>
-      </div>
-    </div>
-
-    <div class="pillar">
-      <div class="pillar-img"><img src="assets/dakwah.jpg" alt="Pendakwah menziarahi rumah penduduk kampung" loading="lazy"></div>
-      <div>
-        <p class="num">02</p>
-        <h3>Dakwah lapangan</h3>
-        <p>Memperkenalkan Islam serta mengukuhkan kefahaman agama dalam kalangan komuniti pedalaman secara berhikmah dan penuh kasih sayang.</p>
-        <ul><li>Dakwah kepada masyarakat pedalaman</li><li>Program pengislaman</li><li>Kelas pengajian Islam dan ziarah komuniti</li></ul>
-      </div>
-    </div>
-
-    <div class="pillar">
-      <div class="pillar-img"><img src="assets/kebajikan.jpg" alt="Agihan barang keperluan kepada keluarga mualaf" loading="lazy"></div>
-      <div>
-        <p class="num">03</p>
-        <h3>Kebajikan</h3>
-        <p>Membantu memenuhi keperluan asas supaya mereka dapat memberikan tumpuan kepada pembelajaran dan ibadah.</p>
-        <ul><li>Sumbangan barang keperluan kepada orang kampung</li><li>Membantu anak yatim dan golongan mualaf yang kurang berkemampuan</li><li>Program korban tahunan sejak 2013</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="centre">
-  <div class="wrap centre-grid">
-    <div>
-      <p class="eyebrow">Islamic Centre</p>
+<section id="centre" class="band-ink section">
+  <div class="container split">
+    <div class="centre-head" data-reveal>
       <h2>Empat pusat, satu misi</h2>
       <p class="lead">Tiga pusat di utara Thailand menjaga pelajar sekolah rendah, manakala pusat di Saiburi, Pattani membantu pelajar menyambung pengajian ke peringkat menengah dan universiti.</p>
-      <div class="centre-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-          <circle cx="12" cy="10" r="3"/>
-        </svg>
-        <span>Kami juga menjalankan program di Malaysia, termasuk program khatan tahunan di Sabah.</span>
-      </div>
     </div>
-
-    <div class="centre-card">
-      <div class="tbl-wrap">
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th>Pusat</th>
-              <th class="hide-sm">Wilayah</th>
-              <th>Pelajar</th>
-            </tr>
-          </thead>
-          <tbody id="centres-body"></tbody>
-          <tfoot>
-            <tr>
-              <td>Jumlah Pelajar Aktif (<span data-t="stats.asof">Mei 2026</span>)</td>
-              <td class="hide-sm"></td>
-              <td id="centres-total" data-t="stats.students">150</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+    <div class="centre-table">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th scope="col">Pusat</th><th scope="col" class="hide-sm">Wilayah</th><th scope="col" class="n">Pelajar</th></tr></thead>
+        <tbody id="centres-body" data-stagger></tbody>
+        <tfoot><tr><td>Jumlah pelajar aktif (<span data-t="stats.asof">Mei 2026</span>)</td><td class="hide-sm"></td><td class="n" id="centres-total" data-t="stats.students">160</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="caption centre-note">Kami juga menjalankan program di Malaysia, termasuk program khatan tahunan di Sabah.</p>
     </div>
   </div>
 </section>
 
-<section id="ketelusan" class="spend">
-  <div class="wrap">
-    <p class="eyebrow">Ketelusan kewangan</p>
-    <h2>Perbelanjaan tahunan</h2>
-
-    <div class="chart-panel">
-      <button type="button" class="chart-nav prev" id="chart-prev" aria-label="Tahun sebelumnya">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button type="button" class="chart-nav next" id="chart-next" aria-label="Tahun seterusnya">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-
-      <div class="chart-head">
-        <div class="legend">
-          <span><i></i>Perbelanjaan sebenar (2021–2025)</span>
-          <span><i class="p"></i>Unjuran (2026–2030)</span>
+<section id="ketelusan" class="section">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Perbelanjaan tahunan</h2>
+      <p class="lead">Merangkumi keperluan asas pelajar, makan minum, gaji kakitangan, utiliti, penyelenggaraan premis dan pengangkutan.</p>
+    </div>
+      <div class="chart-panel" id="perbelanjaan">
+        <button type="button" class="chart-nav prev" id="chart-prev" aria-label="Tahun sebelumnya">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="chart-nav next" id="chart-next" aria-label="Tahun seterusnya">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div class="chart-head">
+          <p class="chart-readout" aria-live="polite">Tahun <strong id="ro-year">2025</strong>: <strong class="ro-amt" id="ro-amt">RM461,722.45</strong> <span class="ro-type" id="ro-type">(perbelanjaan sebenar)</span></p>
+          <div class="legend">
+            <span><i aria-hidden="true"></i>Perbelanjaan sebenar, 2021 hingga 2025</span>
+            <span><i class="p" aria-hidden="true"></i>Unjuran, 2026 hingga 2030</span>
+          </div>
         </div>
-        <div class="chart-readout" aria-live="polite">
-          Tahun <strong id="ro-year">2025</strong>:
-          <strong class="ro-amt" id="ro-amt">RM461,722.45</strong>
-          <span class="ro-type" id="ro-type">· Perbelanjaan sebenar</span>
+        <div class="chart-scroll" id="chart-scroll">
+          <div class="chart" data-grow role="list" aria-label="Perbelanjaan 2021 hingga 2025 dan unjuran 2026 hingga 2030" id="chart"></div>
+          <div class="years" id="years"></div>
         </div>
       </div>
-
-      <div class="chart-scroll" id="chart-scroll">
-        <div class="chart" role="list" aria-label="Perbelanjaan 2021 hingga 2025 dan unjuran 2026 hingga 2030" id="chart"></div>
-        <div class="years" id="years"></div>
-      </div>
+    <div class="chart-foot">
+      <p class="fine">Lihat pecahan agihan dana dan muat turun laporan kewangan serta aktiviti setiap suku tahun.</p>
+      <a class="btn btn-line" href="ketelusan.html">Pecahan dana dan laporan</a>
     </div>
-
-    <div class="chart-more">
-      <p class="chart-more-note">Lihat pecahan agihan dana dan muat turun laporan kewangan serta aktiviti setiap suku tahun.</p>
-      <a class="btn btn-gold" href="ketelusan.html">
-        <span>Lebih lanjut</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">Jaminan ketelusan</p>
-    <h2>Anda boleh semak sendiri</h2>
     <div class="trust">
-      <div><h3>Laporan aktiviti</h3><p>Setiap 3 bulan.</p></div>
-      <div><h3>Laporan kewangan</h3><p>Setiap 3 bulan.</p></div>
-      <div><h3>Lawatan ke lapangan</h3><p>Penyumbang boleh melawat pusat di Utara atau Selatan Thailand.</p></div>
-      <div><h3>Taklimat berkala</h3><p>Secara jemputan atau dalam talian.</p></div>
-      <div><h3>Hubungi pihak berkaitan</h3><p>AJK, penasihat atau badan seperti MAIPs dan ROS.</p></div>
-      <div><h3>Ikuti di media sosial</h3><p>Aktiviti terkini di Facebook dan TikTok.</p></div>
+      <h3 data-reveal>Anda boleh semak sendiri</h3>
+      <ul data-stagger>
+        <li><h4>Laporan aktiviti</h4><span>Setiap 3 bulan.</span></li>
+        <li><h4>Laporan kewangan</h4><span>Setiap 3 bulan.</span></li>
+        <li><h4>Lawatan ke lapangan</h4><span>Penyumbang boleh melawat pusat di Utara atau Selatan Thailand.</span></li>
+        <li><h4>Taklimat berkala</h4><span>Secara jemputan atau dalam talian.</span></li>
+        <li><h4>Hubungi pihak berkaitan</h4><span>AJK, penasihat atau badan seperti MAIPs dan ROS.</span></li>
+        <li><h4>Ikuti di media sosial</h4><span>Aktiviti terkini di Facebook dan TikTok.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="berita" style="background:#fff;border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="head-row">
-      <div><p class="eyebrow">Berita & aktiviti</p><h2 style="margin:0">Dari lapangan</h2></div>
-      <a class="btn btn-line" href="berita.html">Semua berita</a>
+<section id="berita" class="band-2 section">
+  <div class="container">
+    <div class="head" data-reveal>
+      <h2>Dari lapangan</h2>
+      <div class="head-side"><a class="btn btn-line" href="berita.html">Semua berita</a></div>
     </div>
-    <div class="news" id="news" data-limit="3"></div>
+    <div class="news news--home news--rail" id="news" data-limit="3" data-stagger></div>
   </div>
 </section>
 
-<section id="sumbang">
-  <div class="wrap give">
-    <div>
-      <p class="eyebrow">Sumbangan</p>
+<section id="sumbang" class="section">
+  <div class="container split">
+    <div class="give-text" data-reveal>
       <h2>Anda menyumbang, kami laksanakan</h2>
       <p class="lead">Bukan semua orang mampu turun ke lapangan dakwah, namun setiap orang boleh menjadi asbab hidayah sampai kepada insan lain.</p>
-      <ul class="ways">
-        <li>
-          <b>Sumbangan terus</b>
-          <span>Pindahan bank ke akaun Pertubuhan Ar Rahmah Malaysia.</span>
-        </li>
-        <li>
-          <div class="way-head">
-            <b>Bayaran zakat melalui MAIPs</b>
-            <span class="tax-pill">Pelepasan Cukai 100%</span>
-          </div>
-          <span>Ar Rahmah menerima sebahagian daripada jumlah tersebut. Pembayar layak mendapat pelepasan cukai 100%.</span>
-        </li>
-      </ul>
-      <p class="fine" style="margin-top:10px">Tertakluk kepada polisi dan kelulusan institusi zakat berkaitan.</p>
+      <div class="ways">
+        <details name="cara-sumbang" open><summary><b>Sumbangan terus</b><i aria-hidden="true"></i></summary><p>Pindahan bank ke akaun Pertubuhan Ar Rahmah Malaysia.</p></details>
+        <details name="cara-sumbang"><summary><b>Bayaran zakat melalui MAIPs</b><i aria-hidden="true"></i></summary><p>Ar Rahmah menerima sebahagian daripada jumlah tersebut. Pembayar layak mendapat <em>pelepasan cukai 100%</em>.</p></details>
+      </div>
+      <p class="fine">Tertakluk kepada polisi dan kelulusan institusi zakat berkaitan.</p>
     </div>
-    <div>
+    <div class="account" data-reveal>
       <div class="bank">
-        <p class="fine" style="margin:0"><span data-t="site.bank_name">Maybank</span> · <span data-t="site.bank_holder">Pertubuhan Ar Rahmah Malaysia</span></p>
+        <p><span data-t="site.bank_name">Maybank</span><br><span data-t="site.bank_holder">Pertubuhan Ar Rahmah Malaysia</span></p>
         <p class="acc" id="acc" data-t="site.bank_acc">5520 3110 4857</p>
         <div class="row">
-          <button class="btn btn-navy" type="button" data-copy="552031104857" data-acc>Salin no. akaun</button>
+          <button class="btn btn-gold" type="button" data-copy="552031104857" data-acc data-copied="Telah disalin">Salin no. akaun</button>
           <a class="btn btn-line" data-wa href="https://wa.me/60124758876">Hantar resit (WhatsApp)</a>
         </div>
-        <p class="fine" style="margin:16px 0 0">Fasa 2 (pilihan): bayaran FPX / kad terus di laman ini.</p>
+        <p class="fine">Fasa 2 (pilihan): bayaran FPX atau kad terus di laman ini.</p>
       </div>
-      <div class="partner-box">
-        <span class="partner-tag">Kerjasama Strategik</span>
-        <h3 style="margin-bottom:6px">Untuk syarikat, yayasan &amp; institusi</h3>
-        <p style="color:var(--muted);margin-bottom:14px">Sertai Majlis Penaung Ar Rahmah melalui program Penaung Dakwah, dengan laporan setiap suku tahun.</p>
-        <a class="btn btn-gold" href="penaung.html">
-          <span>Lihat program Penaung Dakwah</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+      <div class="partner">
+        <h3>Untuk syarikat, yayasan &amp; institusi</h3>
+        <p>Sertai Majlis Penaung Ar Rahmah melalui program Penaung Dakwah, dengan laporan setiap suku tahun.</p>
+        <a class="btn btn-line" href="penaung.html">Program Penaung Dakwah</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="quote">
-  <div class="wrap">
-    <p>"Demi Allah, sekiranya Allah memberi hidayah kepada seorang sahaja melalui kamu, maka itu lebih baik bagimu daripada (memiliki) unta merah."</p>
-    <cite>HR al-Bukhari</cite>
   </div>
 </section>
 </main>
 
 <footer class="foot" id="hubungi">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <img src="assets/logo-gold.png" alt="Ar Rahmah Malaysia">
-        <p style="color:#fff;font-weight:600;margin-bottom:4px">Pertubuhan Ar Rahmah Malaysia</p>
+  <div class="container">
+    <figure class="foot-quote" data-reveal>
+      <blockquote><p>“Demi Allah, sekiranya Allah memberi hidayah kepada seorang sahaja melalui kamu, maka itu lebih baik bagimu daripada (memiliki) unta merah.”</p></blockquote>
+      <figcaption><cite>HR al-Bukhari</cite></figcaption>
+    </figure>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <img src="assets/logo-gold.png" alt="Ar Rahmah Malaysia" width="51" height="72">
+        <b>Pertubuhan Ar Rahmah Malaysia</b>
+        <p class="tag" lang="en" data-t="site.tagline_en">Building future Muslim generations in Northern Thailand</p>
         <p data-t="site.address">No. 7, Tingkat 2, Jalan Permatang Gedong, Taman Sejati Indah, 08000 Sungai Petani, Kedah</p>
       </div>
       <div>
-        <h4>Hubungi</h4>
-        <p><span data-t="site.phone1_name">Md Isa Daud</span><br><a data-tel="site.phone1" href="tel:+60124758876">+6012 475 8876</a></p>
-        <p><span data-t="site.phone2_name">Zakaria (Mamu Z)</span><br><a data-tel="site.phone2" href="tel:+60124101696">+6012 410 1696</a></p>
-        <p><a data-mail href="mailto:arrahmahmalaysia@gmail.com">arrahmahmalaysia@gmail.com</a></p>
+        <h2>Hubungi</h2>
+        <p class="contact"><span data-t="site.phone1_name">Md Isa Daud</span><br><a data-tel="site.phone1" href="tel:+60124758876">+6012 475 8876</a></p>
+        <p class="contact"><span data-t="site.phone2_name">Zakaria (Mamu Z)</span><br><a data-tel="site.phone2" href="tel:+60124101696">+6012 410 1696</a></p>
+        <p class="contact"><a data-mail href="mailto:arrahmahmalaysia@gmail.com">arrahmahmalaysia@gmail.com</a></p>
       </div>
       <div>
-        <h4>Laman</h4>
-        <p><a href="#tentang">Tentang</a><br><a href="#program">Program</a><br><a href="penaung.html">Penaung Dakwah</a><br><a href="#ketelusan">Laporan</a><br><a data-fb href="#">Facebook</a> · <a data-tt href="#">TikTok</a></p>
+        <h2>Sumbangan</h2>
+        <p><span data-t="site.bank_name">Maybank</span><br><span data-t="site.bank_holder">Pertubuhan Ar Rahmah Malaysia</span></p>
+        <p class="foot-acc" data-t="site.bank_acc">5520 3110 4857</p>
+      </div>
+      <div>
+        <h2>Laman</h2>
+        <ul>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="ajk.html">AJK &amp; Penasihat</a></li>
+          <li><a href="#program">Program</a></li>
+          <li><a href="penaung.html">Penaung Dakwah</a></li>
+          <li><a href="#ketelusan">Laporan</a></li>
+          <li><a data-fb href="#">Facebook</a></li>
+          <li><a data-tt href="#">TikTok</a></li>
+        </ul>
       </div>
     </div>
-    <div class="base">© 2026 Pertubuhan Ar Rahmah Malaysia · ROS <span data-t="site.ros">PMM-022-07-140322013</span> · <a href="admin.html">Log masuk admin</a></div>
+    <div class="colophon">
+      <p>© 2026 Pertubuhan Ar Rahmah Malaysia</p>
+      <p>ROS <span data-t="site.ros">PMM-022-07-140322013</span></p>
+      <p><a href="admin.html">Log masuk admin</a></p>
+    </div>
   </div>
 </footer>
 
 <div class="give-bar">
   <a class="btn btn-gold" href="#sumbang">Sumbang</a>
-  <a class="btn btn-line" style="color:#fff" href="penaung.html">Penaung Dakwah</a>
+  <a class="btn btn-line" href="penaung.html">Penaung Dakwah</a>
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
 <script src="cms.js"></script>
 <script src="site.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
